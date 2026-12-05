@@ -192,7 +192,7 @@
       <div class="art-layout wrap">
         <aside class="art-aside" aria-label="Compartir">
           <p class="aside-label">Compartir</p>
-          <a class="share" href="https://wa.me/?text=${encodeURIComponent(a.title + " " + shareUrl)}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="share" href="https://api.whatsapp.com/send?text=${encodeURIComponent(a.title + " " + shareUrl)}" target="_blank" rel="noopener">WhatsApp</a>
           <a class="share" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">X</a>
           <a class="share" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">Facebook</a>
           <button class="share" type="button" id="copy-link">Copiar enlace</button>
