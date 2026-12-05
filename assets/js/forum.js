@@ -61,7 +61,16 @@
   const PAL = ["#E4472B", "#D99A1E", "#1F7A6E", "#3446A8", "#C2457A", "#2E8FB8", "#4E8B3A", "#6B4FA0"];
 
   function load() {
-    try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.comments) return d; } catch (e) {}
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY));
+      if (d && Array.isArray(d.comments)) {
+        return {
+          comments: d.comments.filter((c) => c && typeof c === "object" &&
+            typeof c.thread === "string" && typeof c.text === "string"),
+          likes: d.likes && typeof d.likes === "object" && !Array.isArray(d.likes) ? d.likes : {},
+        };
+      }
+    } catch (e) {}
     return { comments: [], likes: {} };
   }
   let store = load();
@@ -175,8 +184,11 @@
         store.comments.push({ id: "u" + Date.now().toString(36), thread: t.id, name, text, date: new Date().toISOString() });
         save();
         try { localStorage.setItem("wao-forum-name", name === "Anónimo" ? "" : name); } catch (e2) {}
-        if (!canSave) err.textContent = "Tu navegador no permite guardar datos: el comentario desaparecerá al recargar.";
         renderList(); renderPanel();
+        if (!canSave) {
+          const saveError = $("#f-error", panel);
+          if (saveError) saveError.textContent = "No se pudo guardar en este navegador. El comentario solo estará visible hasta que cierres o recargues la página.";
+        }
         const first = $(".comment", panel); if (first) { first.classList.add("is-new"); first.scrollIntoView({ block: "center", behavior: "smooth" }); }
       });
       if (focus) $("#thread-h", panel).focus();
