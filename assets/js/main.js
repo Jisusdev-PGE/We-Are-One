@@ -188,7 +188,7 @@
         <h1 class="art-title">${esc(a.title)}</h1>
         <p class="art-dek">${esc(a.dek)}</p>
         <div class="art-meta">
-          <span>Por <strong>Redacción WE ARE ONE</strong></span>
+          <span>We Are One Company</span>
           <span><time datetime="${a.date}">${fmtDate(a.date)}</time></span>
           <span>${readMins(a)} min de lectura</span>
         </div>
