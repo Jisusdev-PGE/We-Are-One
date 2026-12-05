@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta de orientación — WE ARE ONE</title>
+<meta name="description" content="Identifica una situación de discriminación y encuentra canales oficiales de orientación y denuncia en el Perú.">
+<meta name="theme-color" content="#141210">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WE ARE ONE">
+<meta property="og:title" content="Ruta de orientación — WE ARE ONE">
+<meta property="og:description" content="Una guía para encontrar orientación y canales oficiales ante posibles actos de discriminación.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css?v=3">
+<script>try{var t=localStorage.getItem("wao-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+.route-hero{padding:clamp(3.5rem,8vw,7rem) 0 3rem;border-bottom:2px solid var(--fg)}
+.route-hero h1{font-size:clamp(3rem,8vw,7rem);max-width:12ch;line-height:.94;letter-spacing:-.045em}
+.route-hero h1 em{color:var(--accent);font-weight:400}
+.route-hero .intro{max-width:62ch;color:var(--muted);font-size:1.18rem;margin-top:1.5rem}
+.route-shell{display:grid;grid-template-columns:minmax(190px,.65fr) 1.7fr;gap:clamp(2rem,6vw,6rem);padding:3.5rem 0 6rem}
+.route-steps{list-style:none;margin:0;padding:0;position:sticky;top:100px;align-self:start}
+.route-steps li{display:flex;align-items:center;gap:.85rem;padding:.9rem 0;border-bottom:1px solid var(--line);font:500 .88rem var(--f-ui);color:var(--muted)}
+.route-steps li span{display:grid;place-items:center;width:2rem;height:2rem;border:1px solid var(--line);border-radius:50%;font-size:.75rem}
+.route-steps li.active{color:var(--fg);font-weight:700}
+.route-steps li.active span,.route-steps li.done span{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.route-panel{min-width:0}
+.route-progress{height:3px;background:var(--line);margin-bottom:2.2rem}
+.route-progress span{display:block;height:100%;width:20%;background:var(--accent);transition:width .3s ease}
+.route-panel h2{font-size:clamp(2rem,4vw,3.5rem);margin-bottom:.8rem}
+.route-lead{color:var(--muted);max-width:60ch;margin-bottom:2rem}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.choice{position:relative;text-align:left;display:flex;flex-direction:column;gap:.55rem;min-height:150px;padding:1.25rem;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.choice:hover,.choice:focus-visible{border-color:var(--accent);background:var(--surface);transform:translateY(-2px)}
+.choice strong{font:600 1.35rem var(--f-display)}
+.choice small{font:400 .92rem/1.45 var(--f-text);color:var(--muted)}
+.choice .choice-mark{font:700 .8rem var(--f-ui);color:var(--accent);margin-top:auto}
+.route-note{margin-top:2rem;padding:1.2rem 1.35rem;border-left:3px solid var(--accent);background:var(--surface);font-size:.96rem}
+.route-note strong{font-family:var(--f-ui)}
+.route-actions{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.text-btn{border:0;background:transparent;color:var(--fg);text-decoration:underline;text-underline-offset:.2em;font:600 .9rem var(--f-ui);cursor:pointer;padding:.6rem 0}
+.result-list{display:grid;gap:1rem;margin-top:1.5rem}
+.result-card{border:1px solid var(--line);padding:1.4rem;background:var(--surface)}
+.result-card .result-tag{font:700 .7rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.result-card h3{font-size:1.6rem;margin:.5rem 0}
+.result-card p{color:var(--muted);margin-bottom:1rem}
+.result-links{display:flex;flex-wrap:wrap;gap:.7rem}
+.result-links a{display:inline-flex;align-items:center;gap:.5rem;font:700 .85rem var(--f-ui);text-decoration:none;padding:.75rem 1rem;border:1px solid var(--fg);border-radius:999px}
+.result-links a.primary{background:var(--fg);color:var(--bg)}
+.result-links a:hover{border-color:var(--accent);background:var(--accent);color:white}
+.followup{margin-top:2.5rem;padding-top:2rem;border-top:2px solid var(--fg)}
+.followup h3{font-size:2rem;margin-bottom:.7rem}
+.followup ol{padding-left:1.3rem}
+.followup li{padding:.3rem 0}
+.source-note{font:400 .78rem/1.5 var(--f-ui);color:var(--muted);margin-top:1.5rem}
+.hidden{display:none!important}
+@media(max-width:760px){.route-shell{grid-template-columns:1fr;gap:2rem;padding-top:2rem}.route-steps{position:static;display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem}.route-steps li{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;font-size:.65rem;border:0;padding:.4rem 0}.route-steps li span{width:1.8rem;height:1.8rem}.choice-grid{grid-template-columns:1fr}.choice{min-height:120px}.route-actions{align-items:flex-start}.route-hero h1{font-size:clamp(3rem,14vw,5.5rem)}}
+@media(prefers-reduced-motion:reduce){.choice,.route-progress span{transition:none}}
+</style>
+</head>
+<body data-page="route">
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="topbar"><div class="wrap-wide"><span>WE ARE ONE · Orientación</span><span>Información para encontrar ayuda</span><span>Lima · Perú</span></div></div>
+<header class="site-header">
+  <div class="wrap-wide header-row">
+    <a class="brand" href="index.html" aria-label="WE ARE ONE — ir a la portada">WE ARE <span class="ring-o" aria-hidden="true"></span>NE</a>
+    <nav id="site-nav" aria-label="Principal"><ul>
+      <li><a href="index.html">Portada</a></li><li><a href="archivo.html">Archivo</a></li><li><a href="index.html#secciones">Secciones</a></li><li><a href="foro.html">Foro</a></li><li><a href="denuncia.html" aria-current="page">Orientación</a></li><li><a href="nosotros.html">Nosotros</a></li>
+    </ul></nav>
+    <div class="header-tools">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar tema" aria-pressed="false">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+      </button>
+      <button id="menu-toggle" class="icon-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="route-hero wrap-wide">
+    <p class="eyebrow"><span class="dot"></span> Ruta de orientación y denuncia</p>
+    <h1>Que nadie tenga que enfrentar la <em>discriminación</em> a solas.</h1>
+    <p class="intro">Una guía para reconocer una posible situación de discriminación y encontrar el canal oficial que puede orientarte en el Perú. Puedes comenzar si viviste el hecho o si lo presenciaste.</p>
+  </section>
+  <section class="route-shell wrap-wide" aria-label="Guía interactiva">
+    <ol class="route-steps" aria-label="Pasos">
+      <li class="active" data-step-indicator="1"><span>01</span>Identificar</li>
+      <li data-step-indicator="2"><span>02</span>Orientación</li>
+      <li data-step-indicator="3"><span>03</span>Ámbito</li>
+      <li data-step-indicator="4"><span>04</span>Canal oficial</li>
+      <li data-step-indicator="5"><span>05</span>Seguimiento</li>
+    </ol>
+    <div class="route-panel">
+      <div class="route-progress" aria-hidden="true"><span id="progress-fill"></span></div>
+      <section id="step-1">
+        <p class="eyebrow"><span class="dot"></span> Paso 01 · Identificar el caso</p>
+        <h2>¿Qué relación tienes con lo ocurrido?</h2>
+        <p class="route-lead">No necesitas contar aquí lo que pasó ni escribir nombres. Esta selección solo sirve para mostrarte orientación pertinente.</p>
+        <div class="choice-grid">
+          <button class="choice" type="button" data-role="victim"><strong>Lo viví</strong><small>Fui la persona afectada por una posible situación de discriminación.</small><span class="choice-mark">Seleccionar →</span></button>
+          <button class="choice" type="button" data-role="witness"><strong>Fui testigo</strong><small>Presencié una situación que podría constituir discriminación.</small><span class="choice-mark">Seleccionar →</span></button>
+        </div>
+      </section>
+      <section id="step-2" class="hidden">
+        <p class="eyebrow"><span class="dot"></span> Paso 02 · Orientación</p>
+        <h2>¿Qué puede considerarse discriminación?</h2>
+        <p class="route-lead">En términos generales, ocurre cuando una persona recibe un trato desigual que restringe o afecta sus derechos por motivos como origen, identidad étnica, color de piel, idioma, sexo, discapacidad, religión u otra condición.</p>
+        <div class="route-note"><strong>Antes de continuar</strong><br>Un comentario desagradable no siempre constituye por sí solo una infracción legal. Importan el contexto, los hechos y sus efectos. La institución competente puede evaluar el caso.</div>
+        <p class="route-lead" style="margin-top:1.5rem">No tienes que investigar ni confrontar a nadie para pedir orientación. Si eres menor de edad, busca el apoyo de una persona adulta de confianza para realizar cualquier trámite.</p>
+        <div class="route-actions"><button class="text-btn" type="button" data-back>← Volver</button><button class="btn" type="button" data-next>Continuar →</button></div>
+      </section>
+      <section id="step-3" class="hidden">
+        <p class="eyebrow"><span class="dot"></span> Paso 03 · Seleccionar el ámbito</p>
+        <h2>¿Dónde ocurrió?</h2>
+        <p class="route-lead">Elige el espacio más cercano a lo sucedido. Si no estás seguro, selecciona «Otro / No lo sé».</p>
+        <div class="choice-grid">
+          <button class="choice" type="button" data-area="school"><strong>Centro educativo</strong><small>Colegio, instituto o universidad.</small><span class="choice-mark">Seleccionar →</span></button>
+          <button class="choice" type="button" data-area="work"><strong>Centro de trabajo</strong><small>Empleo en una empresa privada o entidad pública.</small><span class="choice-mark">Seleccionar →</span></button>
+          <button class="choice" type="button" data-area="commerce"><strong>Comercio o servicio</strong><small>Tienda, restaurante, transporte, centro comercial u otro servicio.</small><span class="choice-mark">Seleccionar →</span></button>
+          <button class="choice" type="button" data-area="health"><strong>Servicio de salud</strong><small>Hospital, clínica, centro de salud o aseguradora.</small><span class="choice-mark">Seleccionar →</span></button>
+          <button class="choice" type="button" data-area="public"><strong>Espacio o servicio público</strong><small>Entidad pública, calle, espacio público o atención estatal.</small><span class="choice-mark">Seleccionar →</span></button>
+          <button class="choice" type="button" data-area="other"><strong>Otro / No lo sé</strong><small>Entorno digital, deporte, medios u otra situación.</small><span class="choice-mark">Seleccionar →</span></button>
+        </div>
+        <div class="route-actions"><button class="text-btn" type="button" data-back>← Volver</button></div>
+      </section>
+      <section id="step-4" class="hidden">
+        <p class="eyebrow"><span class="dot"></span> Paso 04 · Derivación oficial</p>
+        <h2 id="result-title">Canales que pueden orientarte</h2>
+        <p class="route-lead" id="result-intro">Estos son canales institucionales. Revisa sus competencias y requisitos antes de iniciar un trámite.</p>
+        <div class="result-list" id="result-list"></div>
+        <div class="route-note"><strong>Importante:</strong> WE ARE ONE no recibe, registra ni tramita denuncias. No escribas aquí datos personales, documentos, nombres de terceros ni detalles privados. Al abrir un canal oficial, revisa su política de privacidad y decide con apoyo adecuado qué información entregar.</div>
+        <div class="route-actions"><button class="text-btn" type="button" data-back>← Volver</button><button class="btn" type="button" data-next>Cómo hacer seguimiento →</button></div>
+      </section>
+      <section id="step-5" class="hidden">
+        <p class="eyebrow"><span class="dot"></span> Paso 05 · Seguimiento</p>
+        <h2>Después de contactar a la institución</h2>
+        <p class="route-lead">El seguimiento depende del canal que hayas utilizado. WE ARE ONE no puede consultar expedientes ni conocer el estado de un reporte.</p>
+        <div class="followup">
+          <h3>Conserva la información oficial</h3>
+          <ol>
+            <li>Guarda el número de reporte, expediente o constancia que te entregue la institución.</li>
+            <li>Revisa el correo o medio de contacto que registraste ante esa entidad.</li>
+            <li>Consulta el estado únicamente en el portal o canal oficial indicado por la institución.</li>
+            <li>Si no recibes respuesta dentro del plazo informado, vuelve a comunicarte con la entidad y pregunta por el procedimiento de seguimiento.</li>
+          </ol>
+        </div>
+        <div class="route-note"><strong>Si eres menor de edad:</strong> pide acompañamiento a una persona adulta de confianza. No compartas públicamente códigos de seguimiento, documentos ni datos que permitan identificarte.</div>
+        <div class="route-actions"><button class="text-btn" type="button" data-back>← Volver</button><button class="btn" type="button" id="restart">Volver al inicio ↻</button></div>
+      </section>
+      <p class="source-note">Información orientativa basada en canales oficiales del Estado peruano. Los servicios, competencias y requisitos pueden cambiar; confirma siempre los datos en la web de cada institución.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap-wide">
+  <p class="footer-word" aria-hidden="true">WE ARE <span class="ring-o spin"></span>NE</p>
+  <div class="footer-grid">
+    <div><h3>Sobre la revista</h3><p>WE ARE ONE es una revista digital independiente sobre discriminación, interculturalidad, diversidad cultural e igualdad de derechos.</p></div>
+    <div><h3>Navegar</h3><ul><li><a href="index.html">Portada</a></li><li><a href="archivo.html">Archivo</a></li><li><a href="foro.html">Foro</a></li><li><a href="nosotros.html">Nosotros</a></li></ul></div>
+    <div><h3>Orientación</h3><ul><li><a href="denuncia.html">Ruta de orientación y denuncia</a></li><li><a href="https://www.gob.pe/51113-canales-de-atencion-para-casos-de-discriminacion" target="_blank" rel="noopener">Canales oficiales</a></li></ul></div>
+  </div>
+  <div class="footer-base"><span>© <span data-year>2026</span> WE ARE ONE · Revista digital</span><span>Lima · Perú</span></div>
+</div></footer>
+<script>
+(function(){
+ const $=s=>document.querySelector(s);
+ const state={step:1,role:null,area:null};
+ const panels=[1,2,3,4,5].map(n=>$("#step-"+n));
+ function show(n){
+   state.step=n;
+   panels.forEach((p,i)=>p.classList.toggle("hidden",i!==n-1));
+   document.querySelectorAll("[data-step-indicator]").forEach(el=>{
+     const k=Number(el.dataset.stepIndicator);
+     el.classList.toggle("active",k===n);
+     el.classList.toggle("done",k<n);
+   });
+   $("#progress-fill").style.width=(n*20)+"%";
+   const h=panels[n-1].querySelector("h2");
+   if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}
+ }
+ function cards(items){
+   $("#result-list").innerHTML=items.map(x=>'<article class="result-card"><span class="result-tag">'+x.tag+'</span><h3>'+x.title+'</h3><p>'+x.text+'</p><div class="result-links">'+x.links.map(l=>'<a class="'+(l.primary?'primary':'')+'" href="'+l.url+'" target="_blank" rel="noopener noreferrer">'+l.label+' ↗</a>').join("")+'</div></article>').join("");
+ }
+ const L={
+   alerta:"https://www.gob.pe/institucion/cultura/pages/559-ingresar-un-reporte-contra-el-racismo",
+   orienta:"https://www.gob.pe/51114-solicitar-orientacion-para-casos-de-discriminacion-etnico-racial",
+   canales:"https://www.gob.pe/51113-canales-de-atencion-para-casos-de-discriminacion",
+   siseve:"https://siseve.minedu.gob.pe/",
+   indecopi:"https://www.gob.pe/indecopi",
+   sunedu:"https://denunciaenlinea.sunedu.gob.pe/",
+   sunafil:"https://www.gob.pe/sunafil",
+   susalud:"https://www.gob.pe/institucion/susalud/pages/469-presentar-una-consulta-o-denuncia-sobre-un-servicio-de-salud",
+   defensoria:"https://www.defensoria.gob.pe/",
+   mp:"https://www.gob.pe/mpfn"
+ };
+ function item(tag,title,text,links){return {tag,title,text,links};}
+ function renderResults(){
+   let items=[];
+   const general=item("Orientación especializada","Alerta contra el Racismo · Ministerio de Cultura","Si la situación incluye discriminación étnico-racial, puedes reportarla como víctima o testigo y solicitar orientación gratuita sobre las vías disponibles. El servicio también informa sobre los canales competentes.",[{label:"Reportar un caso",url:L.alerta,primary:true},{label:"Solicitar orientación",url:L.orienta},{label:"Ver otros canales",url:L.canales}]);
+   if(state.area==="school"){
+     items.push(item("Educación","La vía depende del tipo de institución","En colegios públicos, el Ministerio de Cultura señala SíseVe para reportes de discriminación étnico-racial. SíseVe atiende casos de violencia escolar; no todo conflicto o acto discriminatorio se clasifica automáticamente como violencia escolar. En colegios privados, consulta Indecopi; en universidades, revisa el canal de denuncias de Sunedu.",[{label:"SíseVe · Minedu",url:L.siseve,primary:true},{label:"Indecopi",url:L.indecopi},{label:"Denuncias · Sunedu",url:L.sunedu}]));
+     items.push(general);
+   } else if(state.area==="work"){
+     items.push(item("Trabajo","Centro laboral","Para centros de trabajo del sector privado, puedes consultar los canales de Sunafil. Si ocurre en una entidad pública, revisa las instancias disciplinarias o de recursos humanos de esa entidad. La vía concreta depende del vínculo laboral y los hechos.",[{label:"Sunafil · orientación y trámites",url:L.sunafil,primary:true},{label:"Canales oficiales por ámbito",url:L.canales}]));
+     items.push(general);
+   } else if(state.area==="commerce"){
+     items.push(item("Consumo","Establecimientos y servicios comerciales","El Ministerio de Cultura indica que los casos de discriminación en restaurantes, tiendas, centros comerciales y otros espacios de consumo corresponden a Indecopi. Revisa sus canales de atención y el Libro de Reclamaciones del establecimiento cuando corresponda.",[{label:"Indecopi · canales oficiales",url:L.indecopi,primary:true},{label:"Orientación del Ministerio de Cultura",url:L.canales}]));
+     items.push(general);
+   } else if(state.area==="health"){
+     items.push(item("Salud","SUSALUD","SUSALUD recibe consultas y denuncias relacionadas con servicios de salud. Revisa los requisitos y canales oficiales para presentar tu caso.",[{label:"Presentar consulta o denuncia",url:L.susalud,primary:true}]));
+     items.push(general);
+   } else if(state.area==="public"){
+     items.push(item("Espacio o servicio público","Ministerio de Cultura y Defensoría del Pueblo","Si el hecho está relacionado con discriminación étnico-racial, Alerta contra el Racismo puede orientarte y ayudarte a identificar la entidad competente. La Defensoría del Pueblo ofrece orientación sobre vulneraciones de derechos.",[{label:"Alerta contra el Racismo",url:L.alerta,primary:true},{label:"Defensoría del Pueblo",url:L.defensoria},{label:"Ver canales según el caso",url:L.canales}]));
+     items.push(item("Vía penal","Ministerio Público","Si consideras que los hechos podrían constituir un delito, puedes consultar los canales del Ministerio Público o acudir a la autoridad competente. La calificación legal corresponde a las autoridades.",[{label:"Ministerio Público",url:L.mp,primary:true}]));
+   } else {
+     items.push(general);
+     items.push(item("Orientación general","Defensoría del Pueblo","Puedes acudir a la Defensoría para recibir orientación sobre la protección de tus derechos y conocer qué entidad puede atender tu situación.",[{label:"Defensoría del Pueblo",url:L.defensoria,primary:true},{label:"Canales oficiales por ámbito",url:L.canales}]));
+   }
+   $("#result-title").textContent=state.role==="witness"?"Si presenciaste una situación de discriminación":"Si viviste una situación de discriminación";
+   $("#result-intro").textContent="Según el ámbito que seleccionaste, estas instituciones cuentan con canales oficiales relacionados. No todos los canales atienden los mismos hechos; revisa la descripción antes de continuar.";
+   cards(items);
+ }
+ document.querySelectorAll("[data-role]").forEach(b=>b.addEventListener("click",()=>{state.role=b.dataset.role;show(2)}));
+ document.querySelectorAll("[data-area]").forEach(b=>b.addEventListener("click",()=>{state.area=b.dataset.area;renderResults();show(4)}));
+ document.querySelectorAll("[data-next]").forEach(b=>b.addEventListener("click",()=>show(state.step+1)));
+ document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>show(state.step-1)));
+ $("#restart").addEventListener("click",()=>{state.role=null;state.area=null;show(1)});
+ const theme=$("#theme-toggle");
+ if(theme)theme.addEventListener("click",()=>{const current=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const next=current==="dark"?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("wao-theme",next)}catch(e){}theme.setAttribute("aria-pressed",String(next==="dark"));theme.setAttribute("aria-label",next==="dark"?"Activar modo claro":"Activar modo oscuro")});
+ const menu=$("#menu-toggle"),nav=$("#site-nav");
+ if(menu&&nav)menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")==="true";menu.setAttribute("aria-expanded",String(!open));nav.classList.toggle("is-open",!open);document.body.classList.toggle("menu-open",!open)});
+ const year=$("[data-year]");if(year)year.textContent=new Date().getFullYear();
+ show(1);
+})();
+</script>
+</body>
+</html>
