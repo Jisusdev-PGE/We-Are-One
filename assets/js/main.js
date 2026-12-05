@@ -192,7 +192,7 @@
       <div class="art-layout wrap">
         <aside class="art-aside" aria-label="Compartir">
           <p class="aside-label">Compartir</p>
-          <a class="share" href="https://api.whatsapp.com/send?text=${encodeURIComponent(a.title + " " + shareUrl)}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="share" id="share-wa" href="https://api.whatsapp.com/send?text=${encodeURIComponent(a.title + " " + shareUrl)}" target="_blank" rel="noopener">WhatsApp</a>
           <a class="share" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(a.title)}&url=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">X</a>
           <a class="share" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}" target="_blank" rel="noopener">Facebook</a>
           <button class="share" type="button" id="copy-link">Copiar enlace</button>
@@ -209,6 +209,29 @@
         <h2 id="rel-h" class="section-label">Sigue leyendo</h2>
         <div class="grid grid-3">${related.map((r) => card(r)).join("")}</div>
       </section>`;
+
+    /* WhatsApp: en computadora abre WhatsApp Web directo;
+       en celular/tablet abre la app (y si no está instalada, la página de WhatsApp).
+       El enlace href (api.whatsapp.com) queda como respaldo si falla el JavaScript. */
+    const wa = $("#share-wa");
+    wa.addEventListener("click", (e) => {
+      e.preventDefault();
+      const text = encodeURIComponent(`${a.title} — WE ARE ONE\n${shareUrl}`);
+      const ua = navigator.userAgent || "";
+      const isMobile = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile|webOS|BlackBerry/i.test(ua) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); // iPadOS
+      if (isMobile) {
+        const fallback = setTimeout(() => {
+          if (!document.hidden) location.href = `https://api.whatsapp.com/send?text=${text}`;
+        }, 1500);
+        document.addEventListener("visibilitychange", () => clearTimeout(fallback), { once: true });
+        location.href = `whatsapp://send?text=${text}`;
+      } else {
+        const w = window.open(`https://web.whatsapp.com/send?text=${text}`, "_blank");
+        if (w) w.opener = null;
+        else location.href = `https://web.whatsapp.com/send?text=${text}`; // si bloquean la pestaña nueva
+      }
+    });
 
     const copy = $("#copy-link");
     copy.addEventListener("click", async () => {
