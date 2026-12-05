@@ -11,6 +11,7 @@ Sitio estático en HTML, CSS y JavaScript puro, listo para GitHub Pages (sin dep
 | `index.html` | Portada: historia principal, índice del número, últimos artículos, secciones, manifiesto y glosario |
 | `articulo.html?a=<slug>` | Lectura de cada artículo, con barra de progreso, botones para compartir y artículos relacionados |
 | `archivo.html` | Todos los artículos, con filtros por sección y buscador |
+| `foro.html` | Foro por temas: comentarios, me gusta y normas de convivencia |
 | `nosotros.html` | Qué es la revista, principios, glosario, recursos y cómo participar |
 | `404.html` | Página de error para GitHub Pages |
 
@@ -22,6 +23,7 @@ assets/
   js/data.js       → artículos, secciones y glosario (aquí se edita el contenido)
   js/covers.js     → ilustraciones geométricas generadas para cada artículo
   js/main.js       → lógica de las páginas
+  js/forum.js      → temas del foro, comentarios de ejemplo y lógica del foro
 ```
 
 ## Añadir un artículo
@@ -46,3 +48,8 @@ La revista quedará en `https://jisusdev-pge.github.io/We-Are-One/`.
 - **Tipografías:** Fraunces (titulares), Source Serif 4 (lectura) y Space Grotesk (interfaz)
 - **Símbolo:** la "O" de ONE es un anillo con los colores de todas las secciones: muchas partes, un solo círculo
 - **Accesibilidad:** enlace para saltar al contenido, foco visible, navegación con teclado, contraste AA, modo oscuro y respeto por `prefers-reduced-motion`
+
+## Foro
+
+Los temas y los comentarios de ejemplo están en `assets/js/forum.js` (`WAO_FORUM`). Los comentarios de ejemplo se muestran con la etiqueta **Ejemplo**.
+GitHub Pages no tiene servidor, así que los comentarios nuevos se guardan en el navegador de cada persona (`localStorage`). Para que los comentarios sean compartidos entre todos los visitantes se puede conectar un servicio como [giscus](https://giscus.app/es), que usa GitHub Discussions.

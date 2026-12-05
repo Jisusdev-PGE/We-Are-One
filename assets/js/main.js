@@ -204,6 +204,7 @@
         </aside>
         <div class="prose">${a.body.map(renderBlock).join("")}
           <p class="end-mark" aria-hidden="true"><span class="ring-o"></span></p>
+          <aside class="forum-cta"><p><strong>¿Qué opinas?</strong> Comparte tu experiencia y debate con otros lectores.</p><a class="btn btn--ghost" href="foro.html">Ir al foro <span aria-hidden="true">→</span></a></aside>
         </div>
       </div>
       <nav class="art-pager wrap" aria-label="Más artículos">
