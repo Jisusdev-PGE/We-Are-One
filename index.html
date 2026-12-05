@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WE ARE ONE — Revista digital sobre diversidad e igualdad</title>
+<meta name="description" content="Revista digital independiente sobre discriminación, interculturalidad, diversidad cultural e igualdad de derechos.">
+<meta name="theme-color" content="#141210">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WE ARE ONE">
+<meta property="og:title" content="WE ARE ONE — Revista digital sobre diversidad e igualdad">
+<meta property="og:description" content="Revista digital independiente sobre discriminación, interculturalidad, diversidad cultural e igualdad de derechos.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script>try{var t=localStorage.getItem("wao-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script defer src="assets/js/data.js"></script>
+<script defer src="assets/js/covers.js"></script>
+<script defer src="assets/js/main.js"></script>
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="topbar">
+  <div class="wrap-wide">
+    <span>Nº <span data-issue-number>01</span> · <span data-issue-month>Diciembre 2026</span></span>
+    <span>Revista digital independiente sobre diversidad, interculturalidad e igualdad</span>
+    <span>Lima · Perú</span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap-wide header-row">
+    <a class="brand" href="index.html" aria-label="WE ARE ONE — ir a la portada">WE ARE <span class="ring-o" aria-hidden="true"></span>NE</a>
+    <nav id="site-nav" aria-label="Principal">
+      <ul>
+        <li><a data-nav="home" href="index.html">Portada</a></li>
+        <li><a data-nav="archive" href="archivo.html">Archivo</a></li>
+        <li><a href="index.html#secciones">Secciones</a></li>
+        <li><a data-nav="about" href="nosotros.html">Nosotros</a></li>
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar tema" aria-pressed="false">
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+      </button>
+      <button id="menu-toggle" class="icon-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="masthead wrap-wide" aria-label="Cabecera de la revista">
+    <h1 class="wordmark" aria-label="WE ARE ONE">WE ARE <span class="ring-o spin" aria-hidden="true"></span>NE</h1>
+    <div class="mast-rule">
+      <span>Nº <span data-issue-number>01</span> — <em data-issue-title>Lo que nos une</em></span>
+      <span>Diversidad · Interculturalidad · Igualdad</span>
+      <span data-issue-month>Diciembre 2026</span>
+    </div>
+  </section>
+
+  <section id="cover-story" class="cover-story wrap-wide" aria-label="Historia de portada"></section>
+
+  <section class="issue wrap-wide" aria-labelledby="issue-h">
+    <div class="issue-intro">
+      <p class="eyebrow"><span class="dot"></span> Carta editorial</p>
+      <h2 id="issue-h">En este <em>número</em></h2>
+      <p>Hablamos de lo que divide para entender lo que une: el racismo cotidiano, las lenguas que resisten, las ciudades que excluyen y las herramientas que tenemos para cambiar todo eso.</p>
+    </div>
+    <ol id="issue-index" class="issue-list"></ol>
+  </section>
+
+  <section class="block wrap-wide" aria-labelledby="latest-h">
+    <div class="block-head">
+      <h2 id="latest-h">Lo más reciente</h2>
+      <a href="archivo.html">Ver todo el archivo →</a>
+    </div>
+    <div id="latest" class="grid latest"></div>
+    <div id="more" class="more"></div>
+  </section>
+
+  <section class="big-quote" aria-label="Cita destacada">
+    <span class="ring-o deco" aria-hidden="true"></span>
+    <div class="wrap-wide">
+      <blockquote>
+        <p>«Todos los seres humanos nacen libres e iguales en dignidad y derechos».</p>
+        <cite>Declaración Universal de Derechos Humanos · Artículo 1 · 1948</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="secciones" class="block wrap-wide" aria-labelledby="sec-h">
+    <div class="block-head">
+      <h2 id="sec-h">Secciones</h2>
+      <a href="archivo.html">Explorar el archivo →</a>
+    </div>
+    <div id="sections-band" class="sections"></div>
+  </section>
+
+  <section class="block wrap-wide manifesto" aria-labelledby="man-h">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> Manifiesto</p>
+      <h2 id="man-h">Muchas voces, <em>una misma dignidad.</em></h2>
+    </div>
+    <ol class="principles">
+      <li data-reveal><span>01</span><b>Diversidad no es división</b><p>Nuestras diferencias de lengua, origen, cuerpo o creencia son riqueza, no amenaza.</p></li>
+      <li data-reveal><span>02</span><b>Nombrar para cambiar</b><p>Lo que no se nombra no se ve. Ponemos palabras a las discriminaciones que se esconden en la costumbre.</p></li>
+      <li data-reveal><span>03</span><b>Escuchar primero</b><p>Las historias se cuentan mejor desde la voz de quienes las viven.</p></li>
+      <li data-reveal><span>04</span><b>Igualdad en la práctica</b><p>Los derechos no son solo texto legal: se ejercen todos los días, en la calle, la escuela y la red.</p></li>
+    </ol>
+  </section>
+
+  <section class="block wrap-wide glossary-wrap" aria-labelledby="glo-h">
+    <div>
+      <p class="eyebrow"><span class="dot"></span> Glosario</p>
+      <h2 id="glo-h">Palabras que importan</h2>
+      <p class="lead">Conceptos básicos para hablar de diversidad con precisión y sin miedo.</p>
+    </div>
+    <div id="glossary"></div>
+  </section>
+
+  <section class="wrap-wide" aria-labelledby="cta-h">
+    <div class="cta" data-reveal>
+      <span class="ring-o" aria-hidden="true"></span>
+      <div>
+        <h2 id="cta-h">Tu historia también cuenta</h2>
+        <p>¿Viviste o presenciaste una situación de discriminación? ¿Tu familia guarda una lengua, una receta o una fiesta que merece ser contada? Escríbenos.</p>
+      </div>
+      <a class="btn" href="nosotros.html#participa">Participar <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap-wide">
+    <p class="footer-word" aria-hidden="true">WE ARE <span class="ring-o spin"></span>NE</p>
+    <div class="footer-grid">
+      <div>
+        <h3>Sobre la revista</h3>
+        <p>WE ARE ONE es una revista digital independiente sobre discriminación, interculturalidad, diversidad cultural e igualdad de derechos. Creemos que la unidad no exige uniformidad: exige respeto.</p>
+      </div>
+      <div>
+        <h3>Navegar</h3>
+        <ul>
+          <li><a href="index.html">Portada</a></li>
+          <li><a href="archivo.html">Archivo</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="nosotros.html#recursos">Recursos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Secciones</h3>
+        <ul>
+          <li><a href="archivo.html?s=Discriminaci%C3%B3n">Discriminación</a></li>
+          <li><a href="archivo.html?s=Interculturalidad">Interculturalidad</a></li>
+          <li><a href="archivo.html?s=Derechos">Derechos</a></li>
+          <li><a href="archivo.html?s=Cultura">Cultura</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© <span data-year>2026</span> WE ARE ONE · Revista digital</span>
+      <span>Nº <span data-issue-number>01</span> — <span data-issue-title>Lo que nos une</span></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+
