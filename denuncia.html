@@ -56,6 +56,14 @@
 .followup ol{padding-left:1.3rem}
 .followup li{padding:.3rem 0}
 .source-note{font:400 .78rem/1.5 var(--f-ui);color:var(--muted);margin-top:1.5rem}
+.report-now{border:2px solid var(--accent);background:var(--surface);padding:1.6rem;margin-bottom:1.2rem}
+.report-now h3{font-size:1.9rem;margin:.4rem 0 .6rem}
+.report-now ul{margin:1rem 0;padding-left:1.2rem}.report-now li{padding:.2rem 0}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin:1.2rem 0}
+.contact-grid div{border:1px solid var(--line);background:var(--bg);padding:.9rem 1rem;font:400 .9rem/1.4 var(--f-ui)}
+.contact-grid b{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+.contact-grid a{font-weight:700;overflow-wrap:anywhere}
+.btn-alt{margin-top:1rem}
 .hidden{display:none!important}
 @media(max-width:760px){.route-shell{grid-template-columns:1fr;gap:2rem;padding-top:2rem}.route-steps{position:static;display:grid;grid-template-columns:repeat(5,1fr);gap:.3rem}.route-steps li{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center;font-size:.65rem;border:0;padding:.4rem 0}.route-steps li span{width:1.8rem;height:1.8rem}.choice-grid{grid-template-columns:1fr}.choice{min-height:120px}.route-actions{align-items:flex-start}.route-hero h1{font-size:clamp(3rem,14vw,5.5rem)}}
 @media(prefers-reduced-motion:reduce){.choice,.route-progress span{transition:none}}
@@ -112,6 +120,7 @@
         <div class="route-note"><strong>Antes de continuar</strong><br>Un comentario desagradable no siempre constituye por sí solo una infracción legal. Importan el contexto, los hechos y sus efectos. La institución competente puede evaluar el caso.</div>
         <p class="route-lead" style="margin-top:1.5rem">No tienes que investigar ni confrontar a nadie para pedir orientación. Si eres menor de edad, busca el apoyo de una persona adulta de confianza para realizar cualquier trámite.</p>
         <div class="route-actions"><button class="text-btn" type="button" data-back>← Volver</button><button class="btn" type="button" data-next>Continuar →</button></div>
+        <div class="route-note"><strong>¿Ya sabes que fue racismo?</strong><br>Si ya identificaste que fue un acto de racismo o discriminación étnico-racial, puedes ir directo a los canales oficiales para denunciar.<br><button class="btn btn-alt" type="button" id="go-report">Ir a denunciar en los canales oficiales →</button></div>
       </section>
       <section id="step-3" class="hidden">
         <p class="eyebrow"><span class="dot"></span> Paso 03 · Seleccionar el ámbito</p>
@@ -160,7 +169,7 @@
   <div class="footer-grid">
     <div><h3>Sobre la revista</h3><p>WE ARE ONE es una revista digital independiente sobre discriminación, interculturalidad, diversidad cultural e igualdad de derechos.</p></div>
     <div><h3>Navegar</h3><ul><li><a href="index.html">Portada</a></li><li><a href="archivo.html">Archivo</a></li><li><a href="foro.html">Foro</a></li><li><a href="nosotros.html">Nosotros</a></li></ul></div>
-    <div><h3>Orientación</h3><ul><li><a href="denuncia.html">Ruta de orientación y denuncia</a></li><li><a href="https://www.gob.pe/51113-canales-de-atencion-para-casos-de-discriminacion" target="_blank" rel="noopener">Canales oficiales</a></li></ul></div>
+    <div><h3>Orientación</h3><ul><li><a href="denuncia.html">Ruta de orientación y denuncia</a></li><li><a href="https://alertacontraelracismo.pe/reporta" target="_blank" rel="noopener">Denunciar racismo (canal oficial)</a></li></ul></div>
   </div>
   <div class="footer-base"><span>© <span data-year>2026</span> WE ARE ONE · Revista digital</span><span>Lima · Perú</span></div>
 </div></footer>
@@ -185,9 +194,10 @@
    $("#result-list").innerHTML=items.map(x=>'<article class="result-card"><span class="result-tag">'+x.tag+'</span><h3>'+x.title+'</h3><p>'+x.text+'</p><div class="result-links">'+x.links.map(l=>'<a class="'+(l.primary?'primary':'')+'" href="'+l.url+'" target="_blank" rel="noopener noreferrer">'+l.label+' ↗</a>').join("")+'</div></article>').join("");
  }
  const L={
-   alerta:"https://www.gob.pe/institucion/cultura/pages/559-ingresar-un-reporte-contra-el-racismo",
+   alerta:"https://alertacontraelracismo.pe/reporta",
    orienta:"https://www.gob.pe/51114-solicitar-orientacion-para-casos-de-discriminacion-etnico-racial",
-   canales:"https://www.gob.pe/51113-canales-de-atencion-para-casos-de-discriminacion",
+   alertaWeb:"https://alertacontraelracismo.pe",
+   canales:"https://alertacontraelracismo.pe",
    siseve:"https://siseve.minedu.gob.pe/",
    indecopi:"https://www.gob.pe/indecopi",
    sunedu:"https://denunciaenlinea.sunedu.gob.pe/",
@@ -221,12 +231,17 @@
    }
    $("#result-title").textContent=state.role==="witness"?"Si presenciaste una situación de discriminación":"Si viviste una situación de discriminación";
    $("#result-intro").textContent="Según el ámbito que seleccionaste, estas instituciones cuentan con canales oficiales relacionados. No todos los canales atienden los mismos hechos; revisa la descripción antes de continuar.";
-   cards(items);
+   const rep=item("Denuncia oficial · racismo","Ya sé que sufrí o presencié racismo: denunciar","Si identificas que los hechos fueron discriminación étnico-racial (por origen, color de piel, idioma o costumbres), puedes presentar un reporte oficial como persona afectada o como testigo en la plataforma del Ministerio de Cultura. El servicio Orienta te informa qué entidad es competente y cómo continuar.",[{label:"Reportar en Alerta contra el Racismo",url:L.alerta,primary:true},{label:"Solicitar orientación",url:L.orienta}]);
+   cards([rep].concat(items));
+   const box=$("#result-list").querySelector(".result-card");
+   box.classList.add("report-now");
+   box.insertAdjacentHTML("beforeend",'<div class="contact-grid"><div><b>Teléfono y WhatsApp</b><a href="tel:+51976079336">976 079 336</a></div><div><b>Correo</b><a href="mailto:servicioorienta@cultura.gob.pe">servicioorienta@cultura.gob.pe</a></div><div><b>En persona</b>Mesa de partes del Ministerio de Cultura (San Borja) o de las Direcciones Desconcentradas de Cultura</div></div><p style="margin:0"><strong>Ten a la mano, si los tienes:</strong> fecha, hora y lugar; qué ocurrió; nombre o descripción de quien lo hizo; testigos; y pruebas como capturas, fotos, audios o videos. Si no tienes todo, igual puedes pedir orientación.</p><p style="margin:.8rem 0 0">Si hay violencia, amenazas o peligro, llama primero a emergencias (105 Policía Nacional). La discriminación también puede constituir un delito: la Policía o el Ministerio Público pueden recibir tu denuncia.</p>');
  }
  document.querySelectorAll("[data-role]").forEach(b=>b.addEventListener("click",()=>{state.role=b.dataset.role;show(2)}));
  document.querySelectorAll("[data-area]").forEach(b=>b.addEventListener("click",()=>{state.area=b.dataset.area;renderResults();show(4)}));
  document.querySelectorAll("[data-next]").forEach(b=>b.addEventListener("click",()=>show(state.step+1)));
  document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>show(state.step-1)));
+ $("#go-report").addEventListener("click",()=>{state.area=state.area||"other";renderResults();show(4)});
  $("#restart").addEventListener("click",()=>{state.role=null;state.area=null;show(1)});
  const theme=$("#theme-toggle");
  if(theme)theme.addEventListener("click",()=>{const current=document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const next=current==="dark"?"light":"dark";document.documentElement.dataset.theme=next;try{localStorage.setItem("wao-theme",next)}catch(e){}theme.setAttribute("aria-pressed",String(next==="dark"));theme.setAttribute("aria-label",next==="dark"?"Activar modo claro":"Activar modo oscuro")});
